@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Abhisathvik Chigurupati",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -86.4, "left": 4.84, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -1.3, "left": -153.8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": 0, "left": 192, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": 152.3, "left": -125, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot4", "top": 144, "left": 201.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v-124.8", "h104.8" ] ],
+    [ "pot2:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot4:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot3:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "esp:GND.1", "pot1:GND", "black", [ "h0" ] ],
+    [ "esp:GND.3", "pot2:GND", "black", [ "h0" ] ],
+    [ "pot4:GND", "esp:GND.3", "black", [ "v-212.5", "h-77", "v48" ] ],
+    [ "pot3:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:34", "pot1:SIG", "green", [ "h0" ] ],
+    [ "esp:35", "pot3:SIG", "green", [ "h0" ] ],
+    [ "esp:32", "pot2:SIG", "green", [ "h0" ] ],
+    [ "esp:33", "pot4:SIG", "green", [ "h230.55", "v192" ] ]
+  ],
+  "dependencies": {}
+}
